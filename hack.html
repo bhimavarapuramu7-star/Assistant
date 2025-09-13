@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Campus Assistant</title>
+
+  <style>
+    /* Background Styling */
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* Main Container */
+    .container {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      max-width: 600px;
+      width: 90%;
+    }
+
+    /* Heading Style */
+    h1 {
+      text-align: center;
+      color: #007bff;
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Chatbox Style */
+    #chatbox {
+      border: 1px solid #ddd;
+      padding: 15px;
+      height: 300px;
+      overflow-y: auto;
+      background-color: #fafafa;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    /* Input Group Style */
+    .input-group {
+      display: flex;
+    }
+
+    #userInput {
+      flex: 1;
+      padding: 10px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px 0 0 4px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      background-color: #007bff;
+      color: #fff;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    button:disabled {
+      background-color: #6c757d;
+      cursor: not-allowed;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+
+    .user-msg {
+      color: #007bff;
+    }
+
+    .bot-msg {
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Campus Assistant</h1>
+    <div id="chatbox"></div>
+    <div class="input-group">
+      <input type="text" id="userInput" placeholder="Type your question..." />
+      <button onclick="sendMessage()" id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const knowledgeBase = {
+      "what time does the library open": "The campus library opens at 8 AM and closes at 10 PM.",
+      "where is the cafeteria": "The cafeteria is located in the central building next to the main auditorium.",
+      "how do i access wi-fi": "Connect to 'Campus_WiFi' and enter your student ID and password when prompted.",
+      "what are the campus office hours": "Campus office hours are from 9 AM to 5 PM, Monday to Friday.",
+      "where can i find the computer lab": "The computer lab is on the second floor of the science building."
+    };
+
+    function sendMessage() {
+      const inputEl = document.getElementById('userInput');
+      const sendBtn = document.getElementById('sendBtn');
+      const chatbox = document.getElementById('chatbox');
+      const input = inputEl.value.trim().toLowerCase();
+
+      if (!input) return;
+
+      sendBtn.disabled = true;
+
+      chatbox.innerHTML += `<p class="user-msg"><b>You:</b> ${input}</p>`;
+      chatbox.scrollTop = chatbox.scrollHeight;
+
+      let answer = "Sorry, I don't know the answer to that. Please contact campus support.";
+
+      for (let key in knowledgeBase) {
+        if (input.includes(key)) {
+          answer = knowledgeBase[key];
+          break;
+        }
+      }
+
+      chatbox.innerHTML += `<p class="bot-msg"><b>Bot:</b> ${answer}</p>`;
+      inputEl.value = '';
+      sendBtn.disabled = false;
+      inputEl.focus();
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    document.getElementById('userInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+
+</html>
